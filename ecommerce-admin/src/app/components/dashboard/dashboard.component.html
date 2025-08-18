@@ -1,0 +1,126 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h1>Sales Dashboard</h1>
+    <p>Overview of your business performance</p>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading dashboard data...</p>
+  </div>
+
+  <div *ngIf="!loading && salesReport" class="dashboard-content">
+    <!-- Key Metrics Cards -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-icon revenue">💰</div>
+        <div class="metric-info">
+          <h3>Total Revenue</h3>
+          <p class="metric-value">${{ salesReport.totalRevenue | number:'1.2-2' }}</p>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon orders">📦</div>
+        <div class="metric-info">
+          <h3>Total Orders</h3>
+          <p class="metric-value">{{ salesReport.totalOrders | number }}</p>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon average">📊</div>
+        <div class="metric-info">
+          <h3>Average Order Value</h3>
+          <p class="metric-value">${{ salesReport.averageOrderValue | number:'1.2-2' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-grid">
+      <!-- Revenue Chart -->
+      <div class="chart-card">
+        <h3>Monthly Revenue</h3>
+        <div class="chart-container">
+          <div class="revenue-chart">
+            <div class="chart-bars">
+              <div
+                *ngFor="let item of salesReport.revenueByMonth"
+                class="bar"
+                [style.height.%]="(item.revenue / 5000) * 100"
+                [title]="item.month + ': $' + item.revenue"
+              >
+                <span class="bar-label">{{ item.month }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Status Chart -->
+      <div class="chart-card">
+        <h3>Order Status Distribution</h3>
+        <div class="chart-container">
+          <div class="status-chart">
+            <div
+              *ngFor="let status of salesReport.ordersByStatus"
+              class="status-item"
+            >
+              <div class="status-bar">
+                <div
+                  class="status-progress"
+                  [style.width.%]="status.percentage"
+                  [style.background-color]="getStatusColor(status.status)"
+                ></div>
+              </div>
+              <div class="status-info">
+                <span class="status-name">{{ status.status | titlecase }}</span>
+                <span class="status-count">{{ status.count }} ({{ status.percentage }}%)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Products -->
+    <div class="top-products-card">
+      <h3>Top Selling Products</h3>
+      <div class="products-table">
+        <div class="table-header">
+          <div class="col">Product Name</div>
+          <div class="col">Units Sold</div>
+          <div class="col">Total Sales</div>
+        </div>
+        <div
+          *ngFor="let product of salesReport.topProducts"
+          class="table-row"
+        >
+          <div class="col product-name">{{ product.productName }}</div>
+          <div class="col">{{ product.unitsSold }}</div>
+          <div class="col">${{ product.totalSales | number:'1.2-2' }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <h3>Quick Actions</h3>
+      <div class="action-buttons">
+        <button class="action-btn" routerLink="/products/new">
+          <span class="btn-icon">➕</span>
+          Add Product
+        </button>
+        <button class="action-btn" routerLink="/orders">
+          <span class="btn-icon">📋</span>
+          View Orders
+        </button>
+        <button class="action-btn" routerLink="/users">
+          <span class="btn-icon">👥</span>
+          Manage Users
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
