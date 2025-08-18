@@ -1,26 +1,82 @@
 <div class="app-container">
   <!-- Sidebar Navigation -->
-  <nav class="sidebar">
+  <nav class="sidebar" #sidebar [class.sidebar-open]="sidebarOpen()" [class.sidebar-collapsed]="!sidebarOpen()">
     <div class="sidebar-header">
-      <h2>E-Commerce Admin</h2>
+      <div class="logo">
+        <div class="logo-icon">E</div>
+        <div class="logo-text">
+          E-Commerce
+          <span class="logo-sub">Admin Panel</span>
+        </div>
+      </div>
     </div>
     
-    <ul class="nav-menu">
-      <li *ngFor="let item of navigationItems" class="nav-item">
-        <a 
-          [routerLink]="item.path" 
-          routerLinkActive="active"
-          class="nav-link"
-        >
-          <span class="nav-icon">{{ item.icon }}</span>
-          <span class="nav-label">{{ item.label }}</span>
-        </a>
-      </li>
-    </ul>
+    <div class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-title">Main</div>
+        <ul class="nav-list">
+          <li *ngFor="let item of navigationItems" class="nav-item">
+            <a 
+              [routerLink]="item.path" 
+              routerLinkActive="active"
+              class="nav-link"
+              (click)="closeSidebarOnMobile()"
+            >
+              <span class="nav-icon">{{ item.icon }}</span>
+              <span>{{ item.label }}</span>
+              <span *ngIf="item.badge" class="nav-badge">{{ item.badge }}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="user-avatar">A</div>
+        <div class="user-info">
+          <p class="user-name">Admin User</p>
+          <p class="user-role">Administrator</p>
+        </div>
+        <button class="user-menu">⋮</button>
+      </div>
+    </div>
   </nav>
 
   <!-- Main Content -->
-  <main class="main-content">
-    <router-outlet></router-outlet>
+  <main class="main-content" [class.content-expanded]="!sidebarOpen()">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <button class="menu-toggle" (click)="toggleSidebar()">☰</button>
+        <div class="breadcrumb">
+          <span class="breadcrumb-item">Admin</span>
+          <span class="breadcrumb-item">{{ currentPageTitle() }}</span>
+        </div>
+      </div>
+      
+      <div class="header-right">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Search...">
+        </div>
+        
+        <div class="header-actions">
+          <button class="action-btn">
+            🔔
+            <span class="notification-badge"></span>
+          </button>
+          <button class="action-btn">⚙️</button>
+        </div>
+      </div>
+    </header>
+    
+    <!-- Page Content -->
+    <div class="page-content">
+      <router-outlet></router-outlet>
+    </div>
   </main>
 </div>
+
+<!-- Mobile Sidebar Overlay -->
+<div class="sidebar-overlay" [class.active]="sidebarOpen()" (click)="closeSidebar()"></div>

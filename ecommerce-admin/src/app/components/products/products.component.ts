@@ -102,4 +102,14 @@ export class ProductsComponent implements OnInit {
       return { text: 'In Stock', color: '#22c55e' };
     }
   }
+
+  onImageError(event: any): void {
+    // Replace with a fallback image when the original fails to load
+    event.target.src = 'https://via.placeholder.com/300x300/e5e7eb/6b7280?text=No+Image';
+  }
+
+  onImageLoad(event: any): void {
+    // Add loaded class for animation
+    event.target.classList.add('loaded');
+  }
 }
