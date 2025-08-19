@@ -17,7 +17,7 @@ export class UserService {
       status: 'active',
       createdAt: new Date('2024-01-15'),
       lastLogin: new Date('2024-08-17'),
-      avatar: 'https://via.placeholder.com/50x50?text=JD'
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face&auto=format'
     },
     {
       id: '2',
@@ -29,7 +29,7 @@ export class UserService {
       status: 'active',
       createdAt: new Date('2024-02-10'),
       lastLogin: new Date('2024-08-16'),
-      avatar: 'https://via.placeholder.com/50x50?text=JS'
+      avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b1e7?w=100&h=100&fit=crop&crop=face&auto=format'
     },
     {
       id: '3',
@@ -41,7 +41,7 @@ export class UserService {
       status: 'active',
       createdAt: new Date('2024-01-01'),
       lastLogin: new Date('2024-08-18'),
-      avatar: 'https://via.placeholder.com/50x50?text=AU'
+      avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face&auto=format'
     },
     {
       id: '4',
@@ -53,7 +53,7 @@ export class UserService {
       status: 'blocked',
       createdAt: new Date('2024-03-01'),
       lastLogin: new Date('2024-07-30'),
-      avatar: 'https://via.placeholder.com/50x50?text=MW'
+      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face&auto=format'
     },
     {
       id: '5',
@@ -65,7 +65,43 @@ export class UserService {
       status: 'inactive',
       createdAt: new Date('2024-04-15'),
       lastLogin: new Date('2024-06-01'),
-      avatar: 'https://via.placeholder.com/50x50?text=SJ'
+      avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face&auto=format'
+    },
+    {
+      id: '6',
+      username: 'alex_chen',
+      email: 'alex.chen@example.com',
+      firstName: 'Alex',
+      lastName: 'Chen',
+      role: 'customer',
+      status: 'active',
+      createdAt: new Date('2024-05-20'),
+      lastLogin: new Date('2024-08-15'),
+      avatar: 'https://images.unsplash.com/photo-1507101105822-7472b28e22ac?w=100&h=100&fit=crop&crop=face&auto=format'
+    },
+    {
+      id: '7',
+      username: 'emma_davis',
+      email: 'emma.davis@example.com',
+      firstName: 'Emma',
+      lastName: 'Davis',
+      role: 'admin',
+      status: 'active',
+      createdAt: new Date('2024-06-10'),
+      lastLogin: new Date('2024-08-18'),
+      avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face&auto=format'
+    },
+    {
+      id: '8',
+      username: 'david_brown',
+      email: 'david.brown@example.com',
+      firstName: 'David',
+      lastName: 'Brown',
+      role: 'customer',
+      status: 'active',
+      createdAt: new Date('2024-07-05'),
+      lastLogin: new Date('2024-08-10'),
+      avatar: 'https://images.unsplash.com/photo-1463453091185-61582044d556?w=100&h=100&fit=crop&crop=face&auto=format'
     }
   ];
 

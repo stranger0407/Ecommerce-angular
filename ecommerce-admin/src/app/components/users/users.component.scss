@@ -9,31 +9,32 @@
   
   .header-content {
     h1 {
-      font-size: 2.5rem;
-      font-weight: bold;
-      color: #1f2937;
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: #000;
       margin-bottom: 8px;
+      letter-spacing: -0.02em;
     }
     
     p {
-      color: #6b7280;
-      font-size: 1.1rem;
+      color: #666;
+      font-size: 1rem;
+      font-weight: 400;
     }
   }
 }
 
 .filters-section {
   background: white;
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 24px;
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
   margin-bottom: 30px;
   
   h3 {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     font-weight: 600;
-    color: #1f2937;
+    color: #000;
     margin-bottom: 20px;
   }
 }
@@ -51,21 +52,21 @@
   
   label {
     font-weight: 500;
-    color: #374151;
+    color: #333;
     margin-bottom: 4px;
     font-size: 0.875rem;
   }
   
   input, select {
     padding: 8px 12px;
-    border: 1px solid #d1d5db;
+    border: 1px solid #e0e0e0;
     border-radius: 6px;
     font-size: 0.875rem;
+    background: #fff;
     
     &:focus {
       outline: none;
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      border-color: #000;
     }
   }
 }
@@ -77,16 +78,17 @@
 
 .clear-btn {
   padding: 8px 16px;
-  background: #6b7280;
+  background: #000;
   color: white;
   border: none;
   border-radius: 6px;
   font-size: 0.875rem;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: all 0.2s ease;
   
   &:hover {
-    background: #4b5563;
+    background: #333;
+    transform: translateY(-1px);
   }
 }
 
@@ -100,16 +102,17 @@
   .spinner {
     width: 40px;
     height: 40px;
-    border: 4px solid #e5e7eb;
-    border-top: 4px solid #3b82f6;
+    border: 3px solid #f0f0f0;
+    border-top: 3px solid #000;
     border-radius: 50%;
     animation: spin 1s linear infinite;
     margin-bottom: 16px;
   }
   
   p {
-    color: #6b7280;
-    font-size: 1.1rem;
+    color: #666;
+    font-size: 1rem;
+    font-weight: 400;
   }
 }
 
@@ -120,9 +123,8 @@
 
 .users-table-container {
   background: white;
-  border-radius: 12px;
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
   overflow: hidden;
 }
 
@@ -135,10 +137,10 @@
   grid-template-columns: 2fr 2fr 1fr 1fr 1fr 1fr 1fr;
   gap: 16px;
   padding: 16px 20px;
-  background: #f9fafb;
-  border-bottom: 2px solid #e5e7eb;
+  background: #f8f8f8;
+  border-bottom: 1px solid #e0e0e0;
   font-weight: 600;
-  color: #374151;
+  color: #000;
   font-size: 0.875rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -149,11 +151,11 @@
   grid-template-columns: 2fr 2fr 1fr 1fr 1fr 1fr 1fr;
   gap: 16px;
   padding: 16px 20px;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid #f5f5f5;
   align-items: center;
   
   &:hover {
-    background: #f9fafb;
+    background: #fafafa;
   }
   
   &:last-child {
@@ -166,7 +168,7 @@
   align-items: center;
   
   &.user-col {
-    min-width: 0; // Allow text truncation
+    min-width: 0;
   }
   
   &.actions-col {
@@ -181,37 +183,73 @@
   min-width: 0;
 }
 
+.user-avatar-container {
+  position: relative;
+  display: inline-block;
+}
+
 .user-avatar {
-  width: 40px;
-  height: 40px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #e5e7eb;
+  border: 2px solid #e0e0e0;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.avatar-status {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  
+  &.status-active {
+    background-color: #000;
+  }
+  
+  &.status-blocked {
+    background-color: #666;
+  }
+  
+  &.status-inactive {
+    background-color: #ccc;
+  }
 }
 
 .user-details {
   min-width: 0;
+  flex: 1;
 }
 
 .user-name {
   font-weight: 600;
-  color: #1f2937;
-  font-size: 0.875rem;
+  color: #000;
+  font-size: 0.9rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  margin-bottom: 2px;
 }
 
 .username {
-  color: #6b7280;
+  color: #666;
   font-size: 0.75rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  font-weight: 500;
 }
 
 .email {
-  color: #374151;
+  color: #333;
   font-size: 0.875rem;
   white-space: nowrap;
   overflow: hidden;
@@ -221,6 +259,7 @@
 .role-badge, .status-badge {
   padding: 4px 8px;
   border-radius: 4px;
+  background: #000;
   color: white;
   font-size: 0.75rem;
   font-weight: 500;
@@ -230,12 +269,12 @@
 }
 
 .date {
-  color: #6b7280;
+  color: #666;
   font-size: 0.875rem;
 }
 
 .no-data {
-  color: #9ca3af;
+  color: #999;
   font-size: 0.875rem;
   font-style: italic;
 }
@@ -259,28 +298,31 @@
 }
 
 .block-btn {
-  background: #fef2f2;
+  background: #000;
+  color: #fff;
   
   &:hover {
-    background: #fee2e2;
+    background: #333;
     transform: scale(1.1);
   }
 }
 
 .unblock-btn {
-  background: #f0fdf4;
+  background: #000;
+  color: #fff;
   
   &:hover {
-    background: #dcfce7;
+    background: #333;
     transform: scale(1.1);
   }
 }
 
 .delete-btn {
-  background: #fef2f2;
+  background: #000;
+  color: #fff;
   
   &:hover {
-    background: #fee2e2;
+    background: #333;
     transform: scale(1.1);
   }
 }
@@ -292,17 +334,18 @@
   .empty-icon {
     font-size: 4rem;
     margin-bottom: 20px;
+    color: #666;
   }
   
   h3 {
     font-size: 1.5rem;
     font-weight: 600;
-    color: #1f2937;
+    color: #000;
     margin-bottom: 8px;
   }
   
   p {
-    color: #6b7280;
+    color: #666;
   }
 }
 
@@ -322,10 +365,10 @@
 
 .modal {
   background: white;
-  border-radius: 12px;
+  border-radius: 8px;
   max-width: 400px;
   width: 90%;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
 }
 
 .modal-header {
@@ -337,19 +380,19 @@
   h3 {
     font-size: 1.25rem;
     font-weight: 600;
-    color: #1f2937;
+    color: #000;
   }
   
   .close-btn {
     background: none;
     border: none;
     font-size: 1.5rem;
-    color: #6b7280;
+    color: #666;
     cursor: pointer;
     padding: 4px;
     
     &:hover {
-      color: #374151;
+      color: #000;
     }
   }
 }
@@ -358,7 +401,7 @@
   padding: 16px 24px;
   
   p {
-    color: #374151;
+    color: #333;
     line-height: 1.5;
     margin-bottom: 8px;
   }
@@ -387,20 +430,20 @@
 }
 
 .cancel-btn {
-  background: #f3f4f6;
-  color: #374151;
+  background: #f8f8f8;
+  color: #000;
   
   &:hover {
-    background: #e5e7eb;
+    background: #e0e0e0;
   }
 }
 
 .confirm-delete-btn {
-  background: #dc2626;
+  background: #000;
   color: white;
   
   &:hover {
-    background: #b91c1c;
+    background: #333;
   }
 }
 

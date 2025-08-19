@@ -102,4 +102,32 @@ export class ProductsComponent implements OnInit {
       return { text: 'In Stock', color: '#22c55e' };
     }
   }
+
+  onImageError(event: any): void {
+    // Fallback to a default product image if the original fails to load
+    event.target.src = 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=300&h=300&fit=crop&crop=center';
+  }
+
+  getStars(rating: number): { filled: boolean; half: boolean }[] {
+    const stars = [];
+    const fullStars = Math.floor(rating);
+    const hasHalfStar = rating % 1 !== 0;
+
+    // Add filled stars
+    for (let i = 0; i < fullStars; i++) {
+      stars.push({ filled: true, half: false });
+    }
+
+    // Add half star if needed
+    if (hasHalfStar) {
+      stars.push({ filled: false, half: true });
+    }
+
+    // Add empty stars to make total of 5
+    while (stars.length < 5) {
+      stars.push({ filled: false, half: false });
+    }
+
+    return stars;
+  }
 }

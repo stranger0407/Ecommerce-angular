@@ -117,4 +117,14 @@ export class UsersComponent implements OnInit {
       day: 'numeric'
     });
   }
+
+  onImageError(event: any, user: User): void {
+    // Fallback to a default avatar with user initials
+    const initials = `${user.firstName.charAt(0)}${user.lastName.charAt(0)}`;
+    event.target.src = `https://ui-avatars.com/api/?name=${initials}&background=3b82f6&color=ffffff&size=100`;
+  }
+
+  getFullName(user: User): string {
+    return `${user.firstName} ${user.lastName}`;
+  }
 }

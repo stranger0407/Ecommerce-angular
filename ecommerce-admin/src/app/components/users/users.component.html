@@ -70,7 +70,16 @@
       <div *ngFor="let user of filteredUsers" class="table-row">
         <div class="col user-col">
           <div class="user-info">
-            <img [src]="user.avatar" [alt]="user.firstName + ' ' + user.lastName" class="user-avatar" />
+            <div class="user-avatar-container">
+              <img 
+                [src]="user.avatar" 
+                [alt]="getFullName(user)" 
+                class="user-avatar"
+                (error)="onImageError($event, user)"
+                loading="lazy"
+              />
+              <div class="avatar-status" [ngClass]="'status-' + user.status"></div>
+            </div>
             <div class="user-details">
               <div class="user-name">{{ user.firstName }} {{ user.lastName }}</div>
               <div class="username">@{{ user.username }}</div>

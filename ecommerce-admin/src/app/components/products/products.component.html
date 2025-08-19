@@ -82,15 +82,35 @@
   <div *ngIf="!loading" class="products-grid">
     <div *ngFor="let product of filteredProducts" class="product-card">
       <div class="product-image">
-        <img [src]="product.imageUrl" [alt]="product.name" />
-        <div class="product-status" [style.background-color]="getStatusColor(product.status)">
-          {{ product.status | titlecase }}
+        <img 
+          [src]="product.imageUrl" 
+          [alt]="product.name"
+          (error)="onImageError($event)"
+          loading="lazy"
+          class="product-img"
+        />
+        <div class="image-overlay">
+          <div class="product-status" [style.background-color]="getStatusColor(product.status)">
+            {{ product.status | titlecase }}
+          </div>
         </div>
       </div>
 
       <div class="product-info">
         <h3 class="product-name">{{ product.name }}</h3>
         <p class="product-description">{{ product.description }}</p>
+        
+        <div class="product-rating" *ngIf="product.rating">
+          <div class="stars">
+            <span *ngFor="let star of getStars(product.rating)" 
+                  class="star" 
+                  [class.filled]="star.filled"
+                  [class.half]="star.half">
+              ★
+            </span>
+          </div>
+          <span class="rating-text">{{ product.rating }} ({{ product.reviewCount }} reviews)</span>
+        </div>
         
         <div class="product-details">
           <div class="detail-item">
